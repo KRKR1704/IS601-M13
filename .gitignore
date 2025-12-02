@@ -1,0 +1,14 @@
+# Author: Roopesh Kumar Reddy Kaipa
+# Date: 12/01/2025
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.coverage
+.pytest_cache
+htmlcov
+.env
+#test_output/
+test_db_temp.sqlite
+test_db.sqlite
+uvicorn.log
