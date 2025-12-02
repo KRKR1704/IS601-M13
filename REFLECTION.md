@@ -1,0 +1,10 @@
+# Reflection
+# Author: Roopesh Kumar Reddy Kaipa
+# Date: 12/01/2025
+This module deepened my full‑stack perspective by forcing me to reason end‑to‑end about authentication. Implementing JWT-based registration and login highlighted the boundary between client responsibility (input validation, UX) and server responsibility (secure storage, token issuance, verification). Building client-side checks for email format and password strength made the UI friendlier and prevented obvious bad requests, while server-side Pydantic validation and bcrypt hashing remained the ultimate gatekeepers for correctness and safety.
+
+Playwright E2E tests were instrumental for confidence: they simulate real user interactions and surface gaps that unit tests miss. Positive flows (valid registration and login) confirmed tokens are issued and stored as expected; negative flows (short passwords or wrong credentials) validated both client validation messages and server 400/401 responses. End-to-end tests also caught timing and redirect issues that only appear when the browser executes scripts.
+
+On the client I enforced an email regex and a minimum password policy (>=8 chars, mixed case, digits). On success the front-end stores JWTs in `localStorage` (access and refresh tokens) for simplicity in these demos; in a production setting I’d prefer HttpOnly cookies for access tokens and store refresh tokens with strict controls. Client checks reduce server load and improve feedback, but they complement—not replace—server-side validation.
+
+Key difficulties included correct JWT generation/verification (ensuring the right secret, algorithm, and expiry), dealing with token blacklisting, and getting the Dockerized environment to run Playwright reliably. I overcame these by adding explicit token payload tests, centralizing config for secrets/expiries, implementing a Redis blacklist, and iterating on the CI container (installing Playwright browsers and adjusting service health checks). Overall, the work reinforced that secure authentication requires careful coordination across frontend, backend, and infrastructure.
